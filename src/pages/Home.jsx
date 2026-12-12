@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, getMode } from '../api.js';
+import ConfirmDialog from '../components/ConfirmDialog.jsx';
 
 export default function Home() {
   const [blogs, setBlogs] = useState([]);
   const [q, setQ] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [target, setTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   const load = () => {
     setLoading(true); setError('');
@@ -16,10 +20,18 @@ export default function Home() {
   };
   useEffect(load, []);
 
-  const remove = async (id) => {
-    if (!window.confirm('Delete this blog?')) return;
-    try { await api.remove(id); setBlogs((b) => b.filter((x) => x.id !== id)); }
-    catch { setError('Could not delete the blog. Please try again.'); }
+  const confirmDelete = async () => {
+    setDeleting(true);
+    try {
+      await api.remove(target.id);
+      setBlogs((b) => b.filter((x) => x.id !== target.id));
+      setNotice(`“${target.title}” was deleted.`);
+      setTimeout(() => setNotice(''), 3500);
+    } catch {
+      setError('Could not delete the blog. Please try again.');
+    }
+    setDeleting(false);
+    setTarget(null);
   };
 
   const term = q.toLowerCase();
@@ -40,6 +52,7 @@ export default function Home() {
         )}
       </div>
 
+      {notice && <div className="msg success">✅ {notice}</div>}
       {loading && <div className="center"><div className="spinner" /><p>Loading blogs…</p></div>}
       {error && <div className="msg error">⚠️ {error} <button className="btn small" onClick={load}>Retry</button></div>}
       {!loading && !error && shown.length === 0 && (
@@ -60,12 +73,22 @@ export default function Home() {
               <div className="actions">
                 <Link className="btn small" to={`/blog/${b.id}`}>View</Link>
                 <Link className="btn small ghost" to={`/edit/${b.id}`}>Edit</Link>
-                <button className="btn small danger" onClick={() => remove(b.id)}>Delete</button>
+                <button className="btn small danger" onClick={() => setTarget(b)}>Delete</button>
               </div>
             </div>
           </article>
         ))}
       </div>
+
+      {target && (
+        <ConfirmDialog
+          title="Delete this blog?"
+          text={`“${target.title}” will be permanently removed.`}
+          busy={deleting}
+          onConfirm={confirmDelete}
+          onCancel={() => setTarget(null)}
+        />
+      )}
     </section>
   );
 }
