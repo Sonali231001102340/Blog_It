@@ -1,0 +1,24 @@
+{
+  "blogs": [
+    {
+      "id": 1,
+      "title": "Getting Started with React",
+      "author": "Alex Morgan",
+      "category": "Tech",
+      "image": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=900",
+      "video": "",
+      "content": "React lets you build user interfaces from small, reusable components. Start with JSX, learn props and state, and soon you will be building full applications.",
+      "date": "2026-08-01T10:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "title": "Why Mock APIs Matter",
+      "author": "Sam Lee",
+      "category": "Development",
+      "image": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=900",
+      "video": "https://www.youtube.com/watch?v=SqcY0GlETPk",
+      "content": "A mock REST API such as JSON Server lets front-end developers move fast without waiting for a real backend. You get full CRUD from a single db.json file.",
+      "date": "2026-08-05T14:30:00.000Z"
+    }
+  ]
+}
